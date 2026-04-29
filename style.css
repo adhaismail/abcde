@@ -1,0 +1,125 @@
+:root[data-theme="dark"] {
+    --bg: #080a0f;
+    --card: #111622;
+    --text: #ffffff;
+    --text-dim: #64748b;
+    --border: rgba(255, 255, 255, 0.04);
+    --accent: #38bdf8;
+}
+
+:root[data-theme="light"] {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-dim: #94a3b8;
+    --border: rgba(0, 0, 0, 0.04);
+    --accent: #0ea5e9;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+}
+
+header {
+    padding: 1rem 5%;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.time-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--border);
+    padding: 6px 16px;
+    border-radius: 12px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.horizontal-gauges {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    /* SEJAJAR 5 KOLOM */
+    gap: 1rem;
+    padding: 2rem 5%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 1.2rem;
+}
+
+.gauge-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.main-val {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: -30px;
+    z-index: 10;
+}
+
+.main-val small {
+    font-size: 0.7rem;
+    margin-left: 2px;
+}
+
+.stats-mini {
+    width: 100%;
+    height: 60px;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+}
+
+.chart-full {
+    margin: 0 5% 2rem 5%;
+    max-width: 1600px;
+}
+
+.chart-container {
+    height: 400px;
+    margin-top: 1rem;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-left: 10px;
+}
+
+@media (max-width: 1100px) {
+    .horizontal-gauges {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}

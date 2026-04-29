@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANDAL | Elite IoT Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.rawgit.com/Mikhus/canvas-gauges/master/gauge.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <h1>ANDAL</h1>
+                <div class="status-badge">
+                    <div id="connection-status" class="dot"></div>
+                    <span id="status-text">System Live</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="time-panel">
+                    <span id="running-clock">00:00:00</span>
+                    <span class="divider">|</span>
+                    <span id="last-update">Syncing...</span>
+                </div>
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ROW GAUGES (SEJAJAR) -->
+        <div class="horizontal-gauges">
+            <div class="card gauge-card" id="card-temp">
+                <span class="label">TEMP</span>
+                <canvas id="gauge-temp"></canvas>
+                <div class="main-val"><span id="val-temp">0</span>°</div>
+                <div class="stats-mini"><canvas id="stats-temp"></canvas></div>
+            </div>
+            <div class="card gauge-card" id="card-hum">
+                <span class="label">HUM</span>
+                <canvas id="gauge-hum"></canvas>
+                <div class="main-val"><span id="val-hum">0</span>%</div>
+                <div class="stats-mini"><canvas id="stats-hum"></canvas></div>
+            </div>
+            <div class="card gauge-card" id="card-level">
+                <span class="label">LEVEL</span>
+                <canvas id="gauge-level"></canvas>
+                <div class="main-val"><span id="val-level">0</span>%</div>
+                <div class="stats-mini"><canvas id="stats-level"></canvas></div>
+            </div>
+            <div class="card gauge-card" id="card-volume">
+                <span class="label">VOLUME</span>
+                <canvas id="gauge-volume"></canvas>
+                <div class="main-val"><span id="val-volume">0</span><small>m³</small></div>
+                <div class="stats-mini"><canvas id="stats-volume"></canvas></div>
+            </div>
+            <div class="card gauge-card" id="card-debit">
+                <span class="label">DEBIT</span>
+                <canvas id="gauge-debit"></canvas>
+                <div class="main-val"><span id="val-debit">0</span><small>m³/h</small></div>
+                <div class="stats-mini"><canvas id="stats-debit"></canvas></div>
+            </div>
+        </div>
+
+        <!-- FULL HISTORICAL CHART -->
+        <div class="card chart-full">
+            <div class="card-header">
+                <span><i class="fas fa-history"></i> Full Parameter Historical Trends</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
